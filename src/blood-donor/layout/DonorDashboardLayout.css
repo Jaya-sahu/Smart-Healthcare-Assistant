@@ -1,0 +1,530 @@
+/* ==========================================================================
+   Blood Donor Dashboard — Layout & Shell Styles
+   Theme: Purple (#6D28D9), Lavender (#C4B5FD), White with Red accents (#DC2626)
+   ========================================================================== */
+
+.bdd-root {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  position: relative;
+}
+
+/* ---------- Sidebar (Desktop) ---------- */
+.bdd-sidebar {
+  width: 270px;
+  background-color: #FFFFFF;
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  box-shadow: 2px 0 12px rgba(109, 40, 217, 0.04);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bdd-sidebar-header {
+  height: 72px;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.bdd-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.bdd-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+  flex-shrink: 0;
+}
+
+.bdd-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.bdd-brand-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.bdd-brand-highlight {
+  color: #DC2626;
+}
+
+.bdd-brand-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bdd-mobile-close {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Sidebar Navigation */
+.bdd-sidebar-nav {
+  flex: 1;
+  padding: 1.25rem 0.85rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bdd-nav-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+  padding: 0.4rem 0.85rem 0.25rem;
+}
+
+.bdd-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.bdd-nav-link:hover {
+  background-color: var(--bg-lavender-tint);
+  color: var(--primary);
+}
+
+.bdd-nav-link.active {
+  background-color: #FEF2F2;
+  color: #DC2626;
+  font-weight: 700;
+}
+
+.bdd-nav-link.active .bdd-nav-icon {
+  color: #DC2626;
+}
+
+.bdd-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+.bdd-nav-badge {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-lavender-tint);
+  color: var(--primary);
+}
+
+.bdd-nav-badge.warning {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.bdd-nav-badge.red {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+/* Sidebar Footer */
+.bdd-sidebar-footer {
+  padding: 1rem 0.85rem;
+  border-top: 1px solid var(--border-light);
+  background-color: #FAF5FF;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bdd-emergency-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  color: #92400E;
+  line-height: 1.4;
+}
+
+.bdd-emergency-box svg {
+  flex-shrink: 0;
+  color: #D97706;
+  margin-top: 1px;
+}
+
+.bdd-emergency-box strong {
+  display: block;
+  color: #78350F;
+  font-weight: 700;
+}
+
+.bdd-donor-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+.bdd-donor-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #DC2626, #991B1B);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.bdd-donor-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.bdd-donor-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bdd-donor-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  color: var(--text-light);
+}
+
+.bdd-blood-pill {
+  padding: 0.08rem 0.35rem;
+  background: #FEE2E2;
+  color: #DC2626;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  font-size: 0.68rem;
+}
+
+/* ---------- Main Layout Wrapper ---------- */
+.bdd-main-wrapper {
+  flex: 1;
+  margin-left: 270px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+.bdd-header {
+  height: 72px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.bdd-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bdd-mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: var(--radius-md);
+}
+
+.bdd-header-title-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.bdd-header-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.bdd-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-top: 0.15rem;
+}
+
+.bdd-breadcrumbs a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.bdd-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.bdd-breadcrumbs .current {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.bdd-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bdd-quick-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+  transition: all var(--transition-fast);
+}
+
+.bdd-quick-book-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.35);
+}
+
+.bdd-donor-profile-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+}
+
+.bdd-blood-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #DC2626;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.bdd-donor-name-short {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Page Container */
+.bdd-page-container {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1300px;
+  width: 100%;
+}
+
+/* ---------- Shared Dashboard Card & Form Styles ---------- */
+.bdd-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.bdd-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.bdd-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bdd-card-title svg {
+  color: #DC2626;
+}
+
+.bdd-card-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin-top: 0.2rem;
+}
+
+/* ---------- Floating Toast ---------- */
+.bdd-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  font-size: 0.92rem;
+  font-weight: 600;
+  z-index: 1000;
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bdd-toast.success {
+  background: #065F46;
+  color: #FFFFFF;
+}
+
+.bdd-toast.error {
+  background: #991B1B;
+  color: #FFFFFF;
+}
+
+.bdd-toast.info {
+  background: #1E40AF;
+  color: #FFFFFF;
+}
+
+/* ---------- Mobile & Responsive ---------- */
+@media (max-width: 960px) {
+  .bdd-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .bdd-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .bdd-mobile-close {
+    display: block;
+  }
+
+  .bdd-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bdd-main-wrapper {
+    margin-left: 0;
+  }
+
+  .bdd-header {
+    padding: 0 1.25rem;
+  }
+
+  .bdd-page-container {
+    padding: 1.25rem;
+  }
+
+  .bdd-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 95;
+  }
+}
+
+@media (max-width: 640px) {
+  .bdd-header-right .bdd-quick-book-btn span {
+    display: none;
+  }
+
+  .bdd-header-title {
+    font-size: 1.05rem;
+  }
+
+  .bdd-breadcrumbs {
+    display: none;
+  }
+}
